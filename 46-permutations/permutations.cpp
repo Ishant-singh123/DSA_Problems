@@ -1,6 +1,6 @@
 class Solution {
 public:
-    void combination(vector<vector<int>>&w,vector<int>v,vector<int>&nums,unordered_set<int>st){
+    void combination(vector<vector<int>>&w,vector<int>&v,vector<int>&nums,unordered_set<int>&st){
         if(st.size()==nums.size()){
             w.push_back(v);
             return ;
