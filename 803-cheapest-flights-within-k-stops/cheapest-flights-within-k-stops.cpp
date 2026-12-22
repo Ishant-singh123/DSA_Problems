@@ -24,7 +24,7 @@ public:
                 continue;
             }
             for(auto neigh:graph[curr]){
-                if(cost[stops+1][neigh.first]>neigh.second+amt){
+                if(cost[stops+1][neigh.first]>neigh.second+amt && stops<=k){
                     cost[stops+1][neigh.first]=neigh.second+amt;
                     pq.push({stops+1,{cost[stops+1][neigh.first],neigh.first}});
                 }
