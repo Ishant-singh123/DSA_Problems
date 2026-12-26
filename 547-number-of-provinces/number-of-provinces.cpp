@@ -13,8 +13,7 @@ public:
         if(a==b){
             return ;
         }
-
-        if(rank[a]>=rank[b]){
+        if(rank[a]>rank[b]){
             parent[b]=a;
             rank[a]++;
         }
@@ -25,21 +24,23 @@ public:
     }
     int findCircleNum(vector<vector<int>>& isConnected) {
         vector<int>parent(isConnected.size());
-        vector<int>rank(isConnected.size(),0);
         for(int i=0;i<parent.size();i++){
             parent[i]=i;
         }
-        for(int i=0;i<parent.size();i++){
+        vector<int>rank(isConnected.size(),1);
+        for(int i=0;i<isConnected.size();i++){
             for(int j=0;j<isConnected[i].size();j++){
-                if(isConnected[i][j]==1){
-                    unite(parent,rank,i,j);
+                if(i!=j){
+                    if(isConnected[i][j]==1){
+                        unite(parent,rank,i,j);
+                    }
                 }
             }
         }
-        unordered_set<int>unique;
-        for(int i=0;i<parent.size();i++){
-            unique.insert(find(parent,i));
+        unordered_set<int>st;
+        for(int i=0;i<isConnected.size();i++){
+            st.insert(find(parent,i));
         }
-        return unique.size();
+        return st.size(); 
     }
 };
