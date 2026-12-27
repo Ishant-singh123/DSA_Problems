@@ -40,7 +40,6 @@ public:
                 }
             }
         }
-        cout<<endl;
         unordered_map<int,vector<string>>ans;
         for(auto p:mail_to_par){
             mail_to_par[p.first]=find(parent,mail_to_par[p.first]);
