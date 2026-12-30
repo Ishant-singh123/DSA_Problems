@@ -21,7 +21,7 @@ public:
                 }
             }
             else{
-                low[curr]=min(low[curr],tin[neigh]);
+                low[curr]=min(low[curr],low[neigh]);
             }
         }
     }
